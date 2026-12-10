@@ -15,6 +15,12 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _selectedIndex = 0;
 
+  void _allerVersAccueil() {
+    setState(() {
+      _selectedIndex = 0;
+    });
+  }
+
   void _allerVersServices() {
     setState(() {
       _selectedIndex = 1;
@@ -26,8 +32,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     final pages = [
       AccueilScreen(onVoirServices: _allerVersServices),
       const ServicesScreen(),
-      const FaireDemandeScreen(),
-      const AProposScreen(),
+      FaireDemandeScreen(onRetourAccueil: _allerVersAccueil),
+      AProposScreen(onRetourAccueil: _allerVersAccueil),
     ];
 
     return Scaffold(

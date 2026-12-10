@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'faire_demande_screen.dart';
 
 class DiagnosticScreen extends StatefulWidget {
@@ -13,7 +14,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
   String? _problemeSelectionne;
   String _frequence = 'Depuis quelques jours';
 
-  final List> _problemes = [
+  final List<Map<String, dynamic>> _problemes = [
     {'label': 'Windows', 'icon': Icons.window},
     {'label': 'Virus', 'icon': Icons.security},
     {'label': 'Lent', 'icon': Icons.speed},
@@ -21,9 +22,9 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
   ];
 
   final List<String> _frequences = [
-    'Aujourd\'hui',
+    "Aujourd'hui",
     'Depuis quelques jours',
-    'Depuis plus d\'une semaine',
+    "Depuis plus d'une semaine",
     'Occasionnel',
   ];
 
@@ -82,7 +83,9 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                           color: estChoisi ? Colors.blue.shade50 : Colors.white,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: estChoisi ? Colors.indigo : Colors.grey.shade300,
+                            color: estChoisi
+                                ? Colors.indigo
+                                : Colors.grey.shade300,
                             width: estChoisi ? 2 : 1,
                           ),
                         ),
@@ -93,7 +96,9 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                             const SizedBox(height: 8),
                             Text(
                               label,
-                              style: const TextStyle(fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ),
@@ -105,7 +110,10 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
             ] else ...[
               Text(
                 'Problème sélectionné : ${_problemeSelectionne ?? "Non précisé"}',
-                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               const Text(
