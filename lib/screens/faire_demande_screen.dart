@@ -218,7 +218,7 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
                     controller: _telephoneController,
                     keyboardType: TextInputType.phone,
                     decoration: const InputDecoration(
-                      labelText: 'Téléphone',
+                      labelText: 'Tone',
                       hintText: 'Entrer votre numéro',
                       border: OutlineInputBorder(),
                     ),
