@@ -4,7 +4,7 @@ import 'faire_demande_screen.dart';
 
 class _ProblemeOption {
   final String label;
-  final IconData ione;
+  final IconData icone;
   final Color couleurIcone;
   final Color fondIcone;
 
@@ -182,7 +182,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
               child: OutlinedButton(
                 onPressed: () {
                   setState(() {
-                    _urgenceSelectionne = urgence;
+                    _urgenceSelectionnee = urgence;
                   });
                 },
                 style: OutlinedButton.styleFrom(
