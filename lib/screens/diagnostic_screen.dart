@@ -46,16 +46,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            LinearProgressIndicator(value: _etapeActuelle / 2),
-            const SizedBox(height: 6),
-            Text('Étape $_etapeActuelle sur 4'),
-            const SizedBox(height: 20),
-            if (_etapeActuelle == 1) ...[
-              const Text(
-                'Quel est le problème ?',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 16),
+           
               Expanded(
                 child: GridView.builder(
                   itemCount: _problemes.length,
