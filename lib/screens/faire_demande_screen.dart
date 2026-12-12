@@ -218,13 +218,13 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
                     controller: _telephoneController,
                     keyboardType: TextInputType.phone,
                     decoration: const InputDecoration(
-                      labelText: 'Tone',
+                      labelText: 'Telephone ',
                       hintText: 'Entrer votre numéro',
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Veuillez saisir un numéro de téléphone';
+                        return 'Veuillez le  téléphone';
                       }
                       return null;
                     },
