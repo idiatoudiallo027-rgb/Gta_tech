@@ -83,7 +83,7 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
           emailClient: email,
           telephoneClient: telephone,
           typeProbleme: probleme,
-          description: description,
+          description: description, // probleme au niveau de la page demandeEnvoyer screen
         ),
       ),
     );
