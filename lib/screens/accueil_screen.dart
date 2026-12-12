@@ -19,15 +19,15 @@ class AccueilScreen extends StatelessWidget {
               const Text(
                 'GTA TECH',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  color: Colors.indigo,
+                  color: Color.fromARGB(255, 25, 43, 142),
                 ),
               ),
               const SizedBox(height: 8),
               const Text(
                 'Bienvenue chez GTA TECH',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.w600),
               ),
               const Text(
                 'Support informatique rapide et fiable',
@@ -38,7 +38,7 @@ class AccueilScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: const Color.fromARGB(255, 245, 235, 238),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(
