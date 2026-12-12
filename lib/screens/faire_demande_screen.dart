@@ -77,6 +77,7 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
     final description = _descriptionController.text.trim();
 
     final nouvelleDemande = DemandeSupport(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       nomComplet: nom,
       email: email,
       telephone: telephone,
