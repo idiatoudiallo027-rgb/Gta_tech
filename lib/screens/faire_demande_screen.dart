@@ -1,20 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../data/tech_data_store.dart';
-import '../models/demande_support.dart';
 import 'demande_envoyee_screen.dart';
 
 class FaireDemandeScreen extends StatefulWidget {
   final String? problemeInitial;
-  final String? descriptionInitiale;
-  final VoidCallback? onRetourAccueil;
 
-  const FaireDemandeScreen({
-    super.key,
-    this.problemeInitial,
-    this.descriptionInitiale,
-    this.onRetourAccueil,
-  });
+  const FaireDemandeScreen({super.key, this.problemeInitial});
 
   @override
   State<FaireDemandeScreen> createState() => _FaireDemandeScreenState();
@@ -27,33 +18,29 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
   final _telephoneController = TextEditingController();
   final _descriptionController = TextEditingController();
 
-  final List<String> _typesProbleme = [
+  static const List<String> _typesProbleme = [
     'Suppression Virus',
-    'Réparation Windows',
+    'Reparation Windows',
     'Optimisation',
     'Récupération données',
     'Installations',
     'Lent',
-    'Écran Blue',
+    'Ecran Blue',
     'Dépannage Urgent',
-    'Assistance en direct',
   ];
 
-  late String _typeSelectionne;
-  String? _idEnModification;
+  String? _problemeSelectionne;
 
   @override
   void initState() {
     super.initState();
-    if (widget.problemeInitial != null &&
-        _typesProbleme.contains(widget.problemeInitial)) {
-      _typeSelectionne = widget.problemeInitial!;
-    } else {
-      _typeSelectionne = _typesProbleme.first;
-    }
-
-    if (widget.descriptionInitiale != null) {
-      _descriptionController.text = widget.descriptionInitiale!;
+    final initial = widget.problemeInitial?.trim();
+    if (initial != null && initial.isNotEmpty) {
+      if (_typesProbleme.contains(initial)) {
+        _problemeSelectionne = initial;
+      } else {
+        _descriptionController.text = initial;
+      }
     }
   }
 
@@ -67,266 +54,271 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
   }
 
   void _reinitialiserFormulaire() {
+    _formKey.currentState?.reset();
     _nomController.clear();
     _emailController.clear();
     _telephoneController.clear();
     _descriptionController.clear();
     setState(() {
-      _idEnModification = null;
-      _typeSelectionne = _typesProbleme.first;
+      _problemeSelectionne = null;
     });
   }
 
-  void _preparerModification(DemandeSupport demande) {
-    setState(() {
-      _idEnModification = demande.id;
-      _nomController.text = demande.nomComplet;
-      _emailController.text = demande.email;
-      _telephoneController.text = demande.telephone;
-      _descriptionController.text = demande.description;
-      if (_typesProbleme.contains(demande.typeProbleme)) {
-        _typeSelectionne = demande.typeProbleme;
-      }
-    });
-  }
-
-  void _supprimerDemande(String id) {
-    setState(() {
-      TechDataStore.supprimerDemande(id);
-      if (_idEnModification == id) {
-        _idEnModification = null;
-      }
-    });
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Demande supprimée.')));
-  }
-
-  void _soumettreFormulaire() {
-    if (!_formKey.currentState!.validate()) {
+  void _soumettreDemande() {
+    if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
 
     final nom = _nomController.text.trim();
     final email = _emailController.text.trim();
     final telephone = _telephoneController.text.trim();
+    final probleme = _problemeSelectionne ?? 'Non précisé';
     final description = _descriptionController.text.trim();
-
-    if (_idEnModification != null) {
-      final demandeModifiee = DemandeSupport(
-        id: _idEnModification!,
-        nomComplet: nom,
-        email: email,
-        telephone: telephone,
-        typeProbleme: _typeSelectionne,
-        description: description,
-        statut: 'Modifiée',
-      );
-      setState(() {
-        TechDataStore.modifierDemande(_idEnModification!, demandeModifiee);
-        _idEnModification = null;
-      });
-      _reinitialiserFormulaire();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Demande mise à jour avec succès.')),
-      );
-      return;
-    }
-
-    final nouvelleDemande = DemandeSupport(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      nomComplet: nom,
-      email: email,
-      telephone: telephone,
-      typeProbleme: _typeSelectionne,
-      description: description,
-      statut: 'En attente',
-    );
-
-    setState(() {
-      TechDataStore.ajouterDemande(nouvelleDemande);
-    });
-    _reinitialiserFormulaire();
 
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => DemandeEnvoyeeScreen(
-          demande: nouvelleDemande,
-          onRetourAccueil:
-              widget.onRetourAccueil ?? () => Navigator.pop(context),
+          nomClient: nom,
+          emailClient: email,
+          telephoneClient: telephone,
+          typeProbleme: probleme,
+          description: description,
         ),
+      ),
+    );
+  }
+
+  InputDecoration _champDecoration({
+    required String hintText,
+    String? labelText,
+  }) {
+    return InputDecoration(
+      hintText: hintText,
+      labelText: labelText,
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Color(0xFF93C5FD), width: 1.3),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Color(0xFF1D4ED8), width: 2),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Colors.redAccent, width: 1.4),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Colors.redAccent, width: 2),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final demandes = TechDataStore.demandes;
+    final optionsProbleme = <String>{
+      ..._typesProbleme,
+      if (_problemeSelectionne != null) _problemeSelectionne!,
+    }.toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('GTA TECH — Faire une demande')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Faire une demande',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: Colors.lightBlue,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    controller: _nomController,
-                    decoration: const InputDecoration(
-                      labelText: 'Nom et Prénom',
-                      hintText: 'Entrer votre Nom',
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Veuillez saisir votre nom et prénom';
-                      }
-                      return null;
-                    },
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'GTA TECH',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF1E1B8A),
+                    letterSpacing: 0.6,
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Email adresse',
-                      hintText: 'Entrer email',
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (value) {
-                      if (value == null || !value.contains('@')) {
-                        return 'Veuillez saisir une adresse email valide';
-                      }
-                      return null;
-                    },
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Faire une demande',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF1D4ED8),
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _telephoneController,
-                    keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'Telephone ',
-                      hintText: 'Entrer votre numéro',
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Veuillez le  téléphone';
-                      }
-                      return null;
-                    },
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Nom et Prénom',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: Color(0xFF111827),
                   ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    value: _typeSelectionne,
-                    decoration: const InputDecoration(
-                      labelText: 'Type de problème',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: _typesProbleme
-                        .map(
-                          (type) =>
-                              DropdownMenuItem(value: type, child: Text(type)),
-                        )
-                        .toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() => _typeSelectionne = value);
-                      }
-                    },
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _nomController,
+                  textInputAction: TextInputAction.next,
+                  decoration: _champDecoration(hintText: 'Entrer votre nom'),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Veuillez entrer votre nom et prénom.';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Email adresse',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: Color(0xFF111827),
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _descriptionController,
-                    maxLines: 3,
-                    decoration: const InputDecoration(
-                      labelText: 'Description',
-                      hintText: 'Décrivez votre problème ici ...',
-                      border: OutlineInputBorder(),
-                    ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  decoration: _champDecoration(hintText: 'Entrer email'),
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Téléphone',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: Color(0xFF111827),
                   ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: _soumettreFormulaire,
-                          icon: const Icon(Icons.send),
-                          label: Text(
-                            _idEnModification != null
-                                ? 'Enregistrer modif.'
-                                : 'Envoyer Demande',
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _telephoneController,
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  decoration: _champDecoration(hintText: 'Entrer votre numéro'),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Veuillez entrer un numéro de téléphone.';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Type de problème',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: Color(0xFF111827),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                DropdownButtonFormField<String>(
+                  initialValue: _problemeSelectionne,
+                  hint: const Text('Sélectionnez'),
+                  decoration: _champDecoration(hintText: 'Sélectionnez'),
+                  borderRadius: BorderRadius.circular(18),
+                  items: optionsProbleme
+                      .map(
+                        (item) => DropdownMenuItem<String>(
+                          value: item,
+                          child: Text(item),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    setState(() {
+                      _problemeSelectionne = value;
+                    });
+                  },
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Description',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14.5,
+                    color: Color(0xFF111827),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _descriptionController,
+                  maxLines: 4,
+                  decoration: _champDecoration(
+                    hintText: 'Décrivez votre problème ici ...',
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: ElevatedButton.icon(
+                        onPressed: _soumettreDemande,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFF38B4A),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 14,
+                            horizontal: 14,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                        ),
+                        icon: const Icon(Icons.send_rounded, size: 19),
+                        label: const Text(
+                          'Envoyer Demande',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: _reinitialiserFormulaire,
-                          child: const Text('Annuler'),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _reinitialiserFormulaire,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: const Color(0xFF1D4ED8),
+                          side: const BorderSide(
+                            color: Color(0xFF60A5FA),
+                            width: 1.5,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                        ),
+                        child: const Text(
+                          'Annuler',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Demandes enregistrées (${demandes.length})',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            if (demandes.isEmpty)
-              const Text('Aucune demande enregistrée pour le moment.')
-            else
-              ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: demandes.length,
-                itemBuilder: (context, index) {
-                  final d = demandes[index];
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      title: Text('${d.nomComplet} — ${d.typeProbleme}'),
-                      subtitle: Text(
-                        '${d.telephone} • ${d.statut}${d.description.isNotEmpty ? "\n${d.description}" : ""}',
-                      ),
-                      isThreeLine: d.description.isNotEmpty,
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            icon: const Icon(Icons.edit, color: Colors.blue),
-                            tooltip: 'Modifier',
-                            onPressed: () => _preparerModification(d),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.delete, color: Colors.red),
-                            tooltip: 'Supprimer',
-                            onPressed: () => _supprimerDemande(d.id),
-                          ),
-                        ],
-                      ),
                     ),
-                  );
-                },
-              ),
-          ],
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
