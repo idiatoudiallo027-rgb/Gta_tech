@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/demande_support.dart';
 import 'demande_envoyee_screen.dart';
 
 class FaireDemandeScreen extends StatefulWidget {
@@ -75,27 +76,30 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
     final probleme = _problemeSelectionne ?? 'Non précisé';
     final description = _descriptionController.text.trim();
 
+    final nouvelleDemande = DemandeSupport(
+      nomComplet: nom,
+      email: email,
+      telephone: telephone,
+      typeProbleme: probleme,
+      description: description,
+    );
+
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => DemandeEnvoyeeScreen(
-          nomClient: nom,
-          emailClient: email,
-          telephoneClient: telephone,
-          typeProbleme: probleme,
-          description: description, // probleme au niveau de la page demandeEnvoyer screen
+          demande: nouvelleDemande,
+          onRetourAccueil: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
         ),
       ),
     );
   }
 
-  InputDecoration _champDecoration({
-    required String hintText,
-    String? labelText,
-  }) {
+  InputDecoration _champDecoration({required String hintText}) {
     return InputDecoration(
       hintText: hintText,
-      labelText: labelText,
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
