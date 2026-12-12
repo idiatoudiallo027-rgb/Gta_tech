@@ -166,7 +166,7 @@ class AccueilScreen extends StatelessWidget {
                         Column(
                           children: [
                             Text(
-                              'Horaires: 9h-18h',
+                              'Horaires: 9h-17h',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
