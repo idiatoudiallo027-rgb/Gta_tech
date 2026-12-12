@@ -100,7 +100,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
               ),
             ] else ...[
               Text(
-                'Problème sélectionné : ${_problemeSelectionne ?? "Non précisé"}',
+                'Problème a selectionner : ${_problemeSelectionne ?? "Non précisé"}',
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
