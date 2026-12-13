@@ -1,84 +1,151 @@
 import 'package:flutter/material.dart';
 
-import 'faire_demande_screen.dart';
-
 class AssistanceScreen extends StatelessWidget {
   const AssistanceScreen({super.key});
+
+  void _afficherMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('GTA TECH — Assistance')),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              'Assistance',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.green,
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'GTA TECH',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF1E1B8A),
+                  letterSpacing: 0.6,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.circle, size: 12, color: Colors.lightGreen),
-                SizedBox(width: 8),
-                Text('Statut : En ligne', style: TextStyle(fontSize: 16)),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                borderRadius: BorderRadius.circular(16),
+              const SizedBox(height: 6),
+              const Text(
+                'Assistance',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF16A34A),
+                ),
               ),
-              child: const Icon(
-                Icons.headset_mic,
-                size: 88,
-                color: Colors.indigo,
-              ),
-            ),
-            const SizedBox(height: 28),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const FaireDemandeScreen(
-                        problemeInitial: 'Assistance en direct',
-                      ),
+              const SizedBox(height: 18),
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.circle, size: 13, color: Color(0xFF65A30D)),
+                  SizedBox(width: 8),
+                  Text(
+                    'Statut : En ligne',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF111827),
                     ),
-                  );
-                },
-                icon: const Icon(Icons.support),
-                label: const Text('Démarrer Session'),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Ligne technique GTA TECH : 514-555-0123'),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE0F2FE),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFF93C5FD),
+                    width: 1.2,
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.asset(
+                    'assets/images/assistance.png',
+                    height: 185,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset(
+                        'assets/images/assistance.jpg',
+                        height: 185,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      );
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              ElevatedButton.icon(
+                onPressed: () => _afficherMessage(
+                  context,
+                  'Session d\'assistance démarrée avec un technicien GTA TECH.',
+                ),
+                style: ButtonStyle(
+                  backgroundColor: const WidgetStatePropertyAll<Color>(
+                    Color(0xFFF38B4A),
+                  ),
+                  foregroundColor: const WidgetStatePropertyAll<Color>(
+                    Colors.white,
+                  ),
+                  elevation: const WidgetStatePropertyAll<double>(0),
+                  padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+                    EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                  ),
+                  shape: WidgetStatePropertyAll<OutlinedBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(22),
                     ),
-                  );
-                },
-                icon: const Icon(Icons.phone),
-                label: const Text('Appeler Technicien'),
+                  ),
+                ),
+                icon: const Icon(
+                  Icons.headset_mic_rounded,
+                  size: 20,
+                  color: Colors.white,
+                ),
+                label: const Text(
+                  'Démarrer Session',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15.5,
+                  ),
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => _afficherMessage(
+                  context,
+                  'Appel vers le support GTA TECH : 514-555-0123.',
+                ),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xFF1D4ED8),
+                  side: const BorderSide(color: Color(0xFF1D4ED8), width: 1.8),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 16,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                ),
+                icon: const Icon(Icons.phone_rounded, size: 20),
+                label: const Text(
+                  'Appeler Technicien',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15.5),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
