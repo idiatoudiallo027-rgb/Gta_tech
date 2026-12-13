@@ -45,6 +45,10 @@ class AuthSession {
     }
     return false;
   }
+
+  static void deconnecter() {
+    utilisateurConnecte = null;
+  }
 }
 
 class InscriptionScreen extends StatefulWidget {
@@ -261,7 +265,7 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
                     ),
                   ),
                   child: const Text(
-                    'S\'inscrire et accéder à l\'accueil',
+                    "S'inscrire et accéder à l'accueil",
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -273,7 +277,7 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
                 TextButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text(
-                    'J\'ai déjà un compte — Se connecter',
+                    "J'ai déjà un compte — Se connecter",
                     style: TextStyle(
                       color: Color(0xFF1D4ED8),
                       fontWeight: FontWeight.w700,
