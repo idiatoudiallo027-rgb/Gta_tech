@@ -146,8 +146,8 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFF1E1B8A),
-                    letterSpacing: 0.6,
+                    color: Color(0xFF1A0066),
+                    letterSpacing: 0.5,
                   ),
                 ),
                 const SizedBox(height: 6),
