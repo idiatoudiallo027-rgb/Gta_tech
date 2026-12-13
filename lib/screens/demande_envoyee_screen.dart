@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/demande_support.dart';
 import 'assistance_screen.dart';
+import 'inscription_screen.dart';
+import 'login_screen.dart';
 
 class DemandeEnvoyeeScreen extends StatelessWidget {
   final DemandeSupport demande;
@@ -12,6 +14,15 @@ class DemandeEnvoyeeScreen extends StatelessWidget {
     required this.demande,
     required this.onRetourAccueil,
   });
+
+  void _seDeconnecter(BuildContext context) {
+    AuthSession.deconnecter();
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -203,6 +214,24 @@ class DemandeEnvoyeeScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => _seDeconnecter(context),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xFFDC2626),
+                  side: const BorderSide(color: Color(0xFFDC2626), width: 1.5),
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                icon: const Icon(Icons.logout_rounded, size: 19),
+                label: const Text(
+                  'Se déconnecter',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5),
+                ),
               ),
             ],
           ),
