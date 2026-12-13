@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gta_tech/screens/login_screen.dart';
 
 import 'screens/main_navigation_screen.dart';
 
@@ -18,7 +19,7 @@ class GtaTechApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const MainNavigationScreen(),
+      home: const LoginScreen(),
     );
   }
 }
