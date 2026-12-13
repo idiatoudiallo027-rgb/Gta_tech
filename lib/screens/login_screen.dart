@@ -36,18 +36,18 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    final ok = AuthSession.connecter(
+    final connecte = AuthSession.connecter(
       email: _emailController.text,
       motDePasse: _mdpController.text,
     );
 
-    if (ok) {
+    if (connecte) {
       _allerAccueil();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Aucun compte trouvé avec ces identifiants. Crée un compte si c\'est ta première visite.',
+            'Identifiants introuvables. Crée un compte si c\'est ta première visite.',
           ),
         ),
       );
@@ -116,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Connecte-toi si tu as déjà un compte, ou inscris-toi si c\'est ta première fois.',
+                  'Connecte-toi si tu as déjà un compte, ou crée un compte si c\'est ta première fois.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: Color(0xFF4B5563)),
                 ),
