@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:html' as html;
+
 import 'package:flutter/material.dart';
 
 import 'main_navigation_screen.dart';
@@ -12,30 +15,83 @@ class CompteUtilisateur {
     required this.email,
     required this.motDePasse,
   });
+
+  Map<String, dynamic> toJson() {
+    return {'nomComplet': nomComplet, 'email': email, 'motDePasse': motDePasse};
+  }
+
+  factory CompteUtilisateur.fromJson(Map<String, dynamic> json) {
+    return CompteUtilisateur(
+      nomComplet: (json['nomComplet'] ?? '').toString(),
+      email: (json['email'] ?? '').toString(),
+      motDePasse: (json['motDePasse'] ?? '').toString(),
+    );
+  }
 }
 
 class AuthSession {
+  static const String _storageKey = 'gta_tech_comptes_v1';
   static final List<CompteUtilisateur> comptes = [];
   static CompteUtilisateur? utilisateurConnecte;
+  static bool _chargeDepuisStockage = false;
+
+  static void _chargerComptesSiBesoin() {
+    if (_chargeDepuisStockage) return;
+    _chargeDepuisStockage = true;
+
+    try {
+      final brut = html.window.localStorage[_storageKey];
+      if (brut != null && brut.isNotEmpty) {
+        final decoded = jsonDecode(brut);
+        if (decoded is List) {
+          comptes
+            ..clear()
+            ..addAll(
+              decoded.whereType().map(
+                (item) =>
+                    CompteUtilisateur.fromJson(Map<String, dynamic>.from(item)),
+              ),
+            );
+        }
+      }
+    } catch (_) {
+      // Ignore les erreurs d'accès au stockage si indisponible
+    }
+  }
+
+  static void _sauvegarderComptes() {
+    try {
+      final encodage = jsonEncode(comptes.map((c) => c.toJson()).toList());
+      html.window.localStorage[_storageKey] = encodage;
+    } catch (_) {
+      // Ignore les erreurs d'écriture si indisponible
+    }
+  }
 
   static void inscrire({
     required String nomComplet,
     required String email,
     required String motDePasse,
   }) {
+    _chargerComptesSiBesoin();
     final emailNormalise = email.trim().toLowerCase();
     comptes.removeWhere((c) => c.email.toLowerCase() == emailNormalise);
+
     final nouveau = CompteUtilisateur(
       nomComplet: nomComplet.trim(),
       email: email.trim(),
       motDePasse: motDePasse,
     );
+
     comptes.add(nouveau);
     utilisateurConnecte = nouveau;
+    _sauvegarderComptes();
   }
 
   static bool connecter({required String email, required String motDePasse}) {
+    _chargerComptesSiBesoin();
     final emailNormalise = email.trim().toLowerCase();
+
     for (final compte in comptes) {
       if (compte.email.toLowerCase() == emailNormalise &&
           compte.motDePasse == motDePasse) {
