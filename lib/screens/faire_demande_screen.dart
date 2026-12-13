@@ -71,19 +71,16 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
     }
 
     final nom = _nomController.text.trim();
-    final email = _emailController.text.trim();
-    final telephone = _telephoneController.text.trim();
     final probleme = _problemeSelectionne ?? 'Non précisé';
     final description = _descriptionController.text.trim();
 
     final nouvelleDemande = DemandeSupport(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
       nomComplet: nom,
-      email: email,
-      telephone: telephone,
       typeProbleme: probleme,
       description: description,
     );
+
+    DemandesStore.instance.ajouter(nouvelleDemande);
 
     Navigator.push(
       context,
@@ -127,7 +124,7 @@ class _FaireDemandeScreenState extends State<FaireDemandeScreen> {
   Widget build(BuildContext context) {
     final optionsProbleme = <String>{
       ..._typesProbleme,
-      if (_problemeSelectionne != null) _problemeSelectionne!,
+      ?_problemeSelectionne,
     }.toList();
 
     return Scaffold(
